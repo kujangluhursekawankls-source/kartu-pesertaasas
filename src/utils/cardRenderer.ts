@@ -1,5 +1,13 @@
 import { jsPDF } from 'jspdf';
-import type { A4LayoutConfig, FieldConfig, LogoConfig, StudentRecord, TemplateState } from '../types/card';
+import {
+  CARD_PHYSICAL_HEIGHT_MM,
+  CARD_PHYSICAL_WIDTH_MM,
+  type A4LayoutConfig,
+  type FieldConfig,
+  type LogoConfig,
+  type StudentRecord,
+  type TemplateState,
+} from '../types/card';
 import { calculateCardSlotGeometry, paginateItems } from './a4Layout';
 
 export function loadImageElement(src: string): Promise<HTMLImageElement> {
@@ -75,11 +83,11 @@ function drawWrappedText(
   const widestLine = Math.max(...lines.map((line) => ctx.measureText(line).width));
   if (widestLine > maxWidthPx && widestLine > 0) {
     const ratio = maxWidthPx / widestLine;
-    activeFontSize = Math.max(8, activeFontSize * ratio);
+    activeFontSize = Math.max(10, activeFontSize * ratio);
     ctx.font = `${weightNum} ${activeFontSize}px ${fontFamily}`;
   }
 
-  const lineHeight = activeFontSize * 1.22;
+  const lineHeight = activeFontSize * 1.18;
 
   ctx.fillStyle = color;
   ctx.textBaseline = 'top';
@@ -155,23 +163,23 @@ function drawBuiltInCardBackground(
   w: number,
   h: number,
 ) {
-  const sx = w / 1600;
-  const sy = h / 900;
+  const sx = w / 1700;
+  const sy = h / 1100;
   const fontFamily = '"Plus Jakarta Sans", system-ui, -apple-system, sans-serif';
 
-  // Crisp white card background
+  // Crisp white background
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle decorative academic corner arcs (low contrast watermark)
+  // Subtle decorative academic corner arcs
   ctx.save();
-  ctx.strokeStyle = 'rgba(19, 107, 179, 0.06)';
-  ctx.lineWidth = 28 * sx;
+  ctx.strokeStyle = 'rgba(19, 107, 179, 0.05)';
+  ctx.lineWidth = 30 * sx;
   ctx.beginPath();
-  ctx.arc(140 * sx, 760 * sy, 220 * sx, -Math.PI * 0.5, Math.PI * 0.2);
+  ctx.arc(120 * sx, 940 * sy, 240 * sx, 0, Math.PI * 2);
   ctx.stroke();
   ctx.beginPath();
-  ctx.arc(1480 * sx, 780 * sy, 180 * sx, Math.PI * 0.8, Math.PI * 1.6);
+  ctx.arc(1590 * sx, 960 * sy, 200 * sx, 0, Math.PI * 2);
   ctx.stroke();
   ctx.restore();
 
@@ -179,149 +187,136 @@ function drawBuiltInCardBackground(
   ctx.save();
   ctx.beginPath();
   ctx.moveTo(0, 0);
-  ctx.lineTo(1600 * sx, 0);
-  ctx.lineTo(1600 * sx, 232 * sy);
-  ctx.lineTo(1360 * sx, 232 * sy);
-  ctx.bezierCurveTo(1300 * sx, 232 * sy, 1285 * sx, 124 * sy, 1225 * sx, 124 * sy);
-  ctx.lineTo(375 * sx, 124 * sy);
-  ctx.bezierCurveTo(315 * sx, 124 * sy, 300 * sx, 232 * sy, 240 * sx, 232 * sy);
+  ctx.lineTo(1700 * sx, 0);
+  ctx.lineTo(1700 * sx, 232 * sy);
+  ctx.lineTo(1435 * sx, 232 * sy);
+  ctx.bezierCurveTo(1370 * sx, 232 * sy, 1355 * sx, 118 * sy, 1295 * sx, 118 * sy);
+  ctx.lineTo(405 * sx, 118 * sy);
+  ctx.bezierCurveTo(345 * sx, 118 * sy, 330 * sx, 232 * sy, 265 * sx, 232 * sy);
   ctx.lineTo(0, 232 * sy);
   ctx.closePath();
   ctx.fillStyle = '#0c2a4d';
   ctx.fill();
 
-  // Gold arch trim along bottom of navy banner
+  // Gold arch accent
   ctx.beginPath();
   ctx.moveTo(0, 232 * sy);
-  ctx.lineTo(240 * sx, 232 * sy);
-  ctx.bezierCurveTo(300 * sx, 232 * sy, 315 * sx, 124 * sy, 375 * sx, 124 * sy);
-  ctx.lineTo(1225 * sx, 124 * sy);
-  ctx.bezierCurveTo(1285 * sx, 124 * sy, 1300 * sx, 232 * sy, 1360 * sx, 232 * sy);
-  ctx.lineTo(1600 * sx, 232 * sy);
+  ctx.lineTo(265 * sx, 232 * sy);
+  ctx.bezierCurveTo(330 * sx, 232 * sy, 345 * sx, 118 * sy, 405 * sx, 118 * sy);
+  ctx.lineTo(1295 * sx, 118 * sy);
+  ctx.bezierCurveTo(1355 * sx, 118 * sy, 1370 * sx, 232 * sy, 1435 * sx, 232 * sy);
+  ctx.lineTo(1700 * sx, 232 * sy);
   ctx.strokeStyle = '#c9a653';
-  ctx.lineWidth = 7 * sx;
+  ctx.lineWidth = 8 * sx;
   ctx.stroke();
   ctx.restore();
 
-  // Outer blue border & inner gold hairline border
+  // Outer blue border and inner gold border
   ctx.strokeStyle = '#136bb3';
-  ctx.lineWidth = 10 * sx;
-  ctx.strokeRect(5 * sx, 5 * sy, w - 10 * sx, h - 10 * sy);
+  ctx.lineWidth = 12 * sx;
+  ctx.strokeRect(6 * sx, 6 * sy, w - 12 * sx, h - 12 * sy);
 
   ctx.strokeStyle = '#c9a653';
-  ctx.lineWidth = 3 * sx;
-  ctx.strokeRect(18 * sx, 18 * sy, w - 36 * sx, h - 36 * sy);
+  ctx.lineWidth = 3.5 * sx;
+  ctx.strokeRect(22 * sx, 22 * sy, w - 44 * sx, h - 44 * sy);
 
   // Header Left (Kota) & Right (Sekolah Dasar)
   ctx.fillStyle = '#ffffff';
   ctx.textBaseline = 'top';
-  ctx.font = `700 ${20 * sx}px ${fontFamily}`;
+  ctx.font = `700 ${28 * sx}px ${fontFamily}`;
   ctx.textAlign = 'left';
   ctx.fillText(
     (template.identity.namaKota || 'PEMERINTAH KOTA').toUpperCase(),
-    208 * sx,
-    46 * sy,
-    560 * sx,
+    230 * sx,
+    42 * sy,
+    595 * sx,
   );
 
   ctx.textAlign = 'right';
   ctx.fillText(
     (template.identity.namaSekolah || 'SEKOLAH DASAR NEGERI').toUpperCase(),
-    1392 * sx,
-    46 * sy,
-    560 * sx,
+    1470 * sx,
+    42 * sy,
+    595 * sx,
   );
 
   // Center Title inside arch
   ctx.fillStyle = '#0f172a';
   ctx.textAlign = 'center';
-  ctx.font = `700 ${32 * sx}px ${fontFamily}`;
-  ctx.fillText('KARTU PESERTA ASAS', 800 * sx, 142 * sy);
+  ctx.font = `700 ${41.6 * sx}px ${fontFamily}`;
+  ctx.fillText('KARTU PESERTA ASAS', 850 * sx, 136 * sy);
 
-  ctx.font = `700 ${25 * sx}px ${fontFamily}`;
-  ctx.fillText('ASESMEN SUMATIF AKHIR SEMESTER', 800 * sx, 188 * sy);
-
-  ctx.fillStyle = '#334155';
-  ctx.font = `500 ${20 * sx}px ${fontFamily}`;
+  ctx.fillStyle = '#1e293b';
+  ctx.font = `700 ${27.5 * sx}px ${fontFamily}`;
   ctx.fillText(
-    `Tahun Pelajaran: ${template.identity.tahunPelajaran || '2026/2027'}`,
-    800 * sx,
-    234 * sy,
+    `ASESMEN SUMATIF AKHIR SEMESTER · TP ${template.identity.tahunPelajaran || '2026/2027'}`,
+    850 * sx,
+    190 * sy,
   );
 
   // Photo Box (3x4 cm)
-  const photoX = 104 * sx;
-  const photoY = 320 * sy;
-  const photoW = 296 * sx;
-  const photoH = 398 * sy;
+  const photoX = 78 * sx;
+  const photoY = 314 * sy;
+  const photoW = 314 * sx;
+  const photoH = 500 * sy;
   ctx.fillStyle = '#e2e8f0';
   ctx.fillRect(photoX, photoY, photoW, photoH);
   ctx.strokeStyle = '#475569';
-  ctx.lineWidth = 3 * sx;
+  ctx.lineWidth = 3.5 * sx;
   ctx.strokeRect(photoX, photoY, photoW, photoH);
 
   ctx.fillStyle = '#334155';
   ctx.textAlign = 'center';
-  ctx.font = `600 ${28 * sx}px ${fontFamily}`;
+  ctx.font = `700 ${35 * sx}px ${fontFamily}`;
   ctx.fillText('FOTO', photoX + photoW / 2, photoY + photoH * 0.39);
   ctx.fillText('SISWA', photoX + photoW / 2, photoY + photoH * 0.49);
 
-  ctx.fillStyle = '#1e293b';
-  ctx.font = `500 ${22 * sx}px ${fontFamily}`;
-  ctx.fillText('3x4 cm', photoX + photoW / 2, 736 * sy);
+  ctx.fillStyle = '#334155';
+  ctx.font = `600 ${28 * sx}px ${fontFamily}`;
+  ctx.fillText('3x4 cm', photoX + photoW / 2, 836 * sy);
 
-  // Student Field Labels & Colons
-  const labelRows: Array<{ label: string; yRatio: number }> = [
-    { label: 'Nama', yRatio: 0.395 },
-    { label: 'Nomor Tempat Duduk', yRatio: 0.485 },
-    { label: 'Ruangan', yRatio: 0.575 },
-  ];
-
-  ctx.fillStyle = '#0f172a';
+  // Clear Field Labels & Divider
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#64748b';
   ctx.font = `600 ${29 * sx}px ${fontFamily}`;
-  labelRows.forEach((row) => {
-    const yPx = row.yRatio * h;
-    ctx.textAlign = 'left';
-    ctx.fillText(row.label, 480 * sx, yPx);
-    ctx.fillText(':', 856 * sx, yPx);
+  ctx.fillText('Nama Siswa', 450 * sx, 310 * sy);
 
-    // Dotted baseline guide under value area
-    ctx.save();
-    ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 2 * sx;
-    ctx.setLineDash([4 * sx, 4 * sx]);
-    ctx.beginPath();
-    ctx.moveTo(892 * sx, yPx + 38 * sy);
-    ctx.lineTo(1480 * sx, yPx + 38 * sy);
-    ctx.stroke();
-    ctx.restore();
-  });
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 2.5 * sx;
+  ctx.beginPath();
+  ctx.moveTo(450 * sx, 530 * sy);
+  ctx.lineTo(1606 * sx, 530 * sy);
+  ctx.stroke();
 
-  // Principal Signature Block (Bottom Right)
-  const sigCenterX = 1210 * sx;
+  ctx.font = `600 ${28 * sx}px ${fontFamily}`;
+  ctx.fillText('No. Tempat Duduk', 450 * sx, 559 * sy);
+  ctx.fillText('Ruangan', 1012 * sx, 559 * sy);
+
+  // Principal Signature Block
+  const sigCenterX = 1292 * sx;
   ctx.fillStyle = '#0f172a';
   ctx.textAlign = 'center';
-  ctx.font = `500 ${20 * sx}px ${fontFamily}`;
-  ctx.fillText('Mengetahui,', sigCenterX, 616 * sy);
-  ctx.fillText('Kepala Sekolah,', sigCenterX, 646 * sy);
+  ctx.font = `500 ${26 * sx}px ${fontFamily}`;
+  ctx.fillText('Mengetahui, Kepala Sekolah', sigCenterX, 754 * sy);
 
   const principalName = template.identity.namaKepalaSekolah.trim();
   const principalNip = template.identity.nipKepalaSekolah.trim();
 
-  ctx.font = `700 ${20 * sx}px ${fontFamily}`;
+  ctx.font = `700 ${27 * sx}px ${fontFamily}`;
   ctx.fillText(
-    principalName || '........................................',
+    principalName || '......................................',
     sigCenterX,
-    776 * sy,
-    500 * sx,
+    935 * sy,
+    620 * sx,
   );
 
-  ctx.font = `500 ${18 * sx}px ${fontFamily}`;
+  ctx.fillStyle = '#334155';
+  ctx.font = `500 ${24 * sx}px ${fontFamily}`;
   ctx.fillText(
-    principalNip ? `NIP. ${principalNip}` : 'NIP. ..................................',
+    principalNip ? `NIP. ${principalNip}` : 'NIP. ................................',
     sigCenterX,
-    808 * sy,
-    500 * sx,
+    972 * sy,
+    620 * sx,
   );
 }
 
@@ -329,10 +324,10 @@ function renderCardWithAssets(
   assets: LoadedAssets,
   template: TemplateState,
   student: StudentRecord,
-  targetWidth = 1600,
+  targetWidth = 1700,
 ): HTMLCanvasElement {
   const aspectRatio = template.width / template.height;
-  const width = Math.max(1200, Math.min(2000, targetWidth));
+  const width = Math.max(1400, Math.min(2000, targetWidth));
   const height = Math.round(width / aspectRatio);
 
   const canvas = document.createElement('canvas');
@@ -356,10 +351,10 @@ function renderCardWithAssets(
   }
 
   if (assets.ttdImg) {
-    const ttdW = width * 0.16;
-    const ttdH = height * 0.11;
-    const ttdX = width * (1210 / 1600) - ttdW / 2;
-    const ttdY = height * (676 / 900);
+    const ttdW = width * 0.17;
+    const ttdH = height * 0.115;
+    const ttdX = width * (1292 / 1700) - ttdW / 2;
+    const ttdY = height * 0.735;
     drawImageContain(ctx, assets.ttdImg, ttdX, ttdY, ttdW, ttdH);
   }
 
@@ -437,8 +432,8 @@ export async function exportAllCardsToPdf(
       const xMm = geo.startXMm + col * geo.stepXMm;
       const yMm = geo.startYMm + row * geo.stepYMm;
 
-      const canvas = renderCardWithAssets(assets, template, student, 1600);
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.95);
+      const canvas = renderCardWithAssets(assets, template, student, 1700);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.96);
 
       pdf.addImage(dataUrl, 'JPEG', xMm, yMm, geo.cardWidthMm, geo.cardHeightMm, undefined, 'FAST');
 
@@ -463,19 +458,19 @@ export async function exportSingleStudentPdf(
   student: StudentRecord,
 ): Promise<Blob> {
   const assets = await preloadTemplateAssets(template);
-  const aspectRatio = template.width / template.height;
 
-  const pageWidthMm = 148;
-  const pageHeightMm = pageWidthMm / aspectRatio;
+  // Exact 8.5 x 5.5 cm (85 x 55 mm) ID-card PDF page
+  const pageWidthMm = CARD_PHYSICAL_WIDTH_MM;
+  const pageHeightMm = CARD_PHYSICAL_HEIGHT_MM;
 
   const pdf = new jsPDF({
-    orientation: pageWidthMm >= pageHeightMm ? 'landscape' : 'portrait',
+    orientation: 'landscape',
     unit: 'mm',
     format: [pageWidthMm, pageHeightMm],
     compress: true,
   });
 
-  const canvas = renderCardWithAssets(assets, template, student, 1800);
+  const canvas = renderCardWithAssets(assets, template, student, 1700);
   const dataUrl = canvas.toDataURL('image/jpeg', 0.96);
 
   pdf.addImage(dataUrl, 'JPEG', 0, 0, pageWidthMm, pageHeightMm, undefined, 'FAST');

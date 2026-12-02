@@ -9,7 +9,7 @@ export interface FieldConfig {
   label: string;
   x: number; // Percentage 0..100 from left
   y: number; // Percentage 0..100 from top
-  fontSize: number; // Relative points for 1000px card width (e.g. 20 = 2% of width)
+  fontSize: number; // Relative points for 1000px card width (e.g. 33 = 3.3% of width)
   fontWeight: 'normal' | 'semibold' | 'bold';
   color: string;
   align: 'left' | 'center' | 'right';
@@ -75,12 +75,16 @@ export interface ParsedWorkbook {
 }
 
 export interface A4LayoutConfig {
-  cardsPerPage: 2 | 4 | 6 | 8;
+  cardsPerPage: 2 | 4 | 6 | 8 | 9;
   orientation: 'portrait' | 'landscape';
   marginMm: number;
   gapMm: number;
   showCutLines: boolean;
 }
+
+// Physical ID-card size: 8.5 cm x 5.5 cm (85 mm x 55 mm)
+export const CARD_PHYSICAL_WIDTH_MM = 85;
+export const CARD_PHYSICAL_HEIGHT_MM = 55;
 
 export const DEFAULT_IDENTITY: SchoolIdentityConfig = {
   namaKota: 'PEMERINTAH KOTA',
@@ -96,37 +100,37 @@ export const DEFAULT_FIELDS: Record<FieldKey, FieldConfig> = {
   nama: {
     key: 'nama',
     label: 'Nama Siswa',
-    x: 56.0,
-    y: 39.5,
-    fontSize: 20,
+    x: 26.5,
+    y: 33.0,
+    fontSize: 34,
     fontWeight: 'bold',
     color: '#0f172a',
     align: 'left',
-    maxWidth: 36,
+    maxWidth: 68,
     visible: true,
   },
   nomorTempatDuduk: {
     key: 'nomorTempatDuduk',
     label: 'Nomor Tempat Duduk',
-    x: 56.0,
-    y: 48.5,
-    fontSize: 20,
+    x: 26.5,
+    y: 55.5,
+    fontSize: 29,
     fontWeight: 'bold',
-    color: '#0f172a',
+    color: '#0c2a4d',
     align: 'left',
-    maxWidth: 36,
+    maxWidth: 30,
     visible: true,
   },
   ruangan: {
     key: 'ruangan',
     label: 'Ruangan',
-    x: 56.0,
-    y: 57.5,
-    fontSize: 20,
-    fontWeight: 'semibold',
+    x: 59.5,
+    y: 55.5,
+    fontSize: 26,
+    fontWeight: 'bold',
     color: '#0f172a',
     align: 'left',
-    maxWidth: 36,
+    maxWidth: 35,
     visible: true,
   },
 };
@@ -137,10 +141,10 @@ export const DEFAULT_LOGOS: Record<LogoKey, LogoConfig> = {
     label: 'Logo Kota (Kiri)',
     dataUrl: null,
     fileName: null,
-    x: 3.8,
-    y: 3.8,
-    width: 7.5,
-    height: 17.5,
+    x: 2.8,
+    y: 2.4,
+    width: 9.2,
+    height: 16.5,
     visible: true,
   },
   logoSekolah: {
@@ -148,26 +152,26 @@ export const DEFAULT_LOGOS: Record<LogoKey, LogoConfig> = {
     label: 'Logo Sekolah (Kanan)',
     dataUrl: null,
     fileName: null,
-    x: 88.7,
-    y: 3.8,
-    width: 7.5,
-    height: 17.5,
+    x: 88.0,
+    y: 2.4,
+    width: 9.2,
+    height: 16.5,
     visible: true,
   },
 };
 
 export const DEFAULT_TEMPLATE_STATE: TemplateState = {
-  width: 1600,
-  height: 900,
+  width: 1700,
+  height: 1100,
   identity: DEFAULT_IDENTITY,
   fields: DEFAULT_FIELDS,
   logos: DEFAULT_LOGOS,
 };
 
 export const DEFAULT_A4_LAYOUT: A4LayoutConfig = {
-  cardsPerPage: 6,
+  cardsPerPage: 8,
   orientation: 'portrait',
-  marginMm: 8,
-  gapMm: 5,
+  marginMm: 10,
+  gapMm: 6,
   showCutLines: true,
 };

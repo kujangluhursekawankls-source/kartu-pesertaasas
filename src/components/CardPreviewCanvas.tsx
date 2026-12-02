@@ -105,75 +105,75 @@ export const CardPreviewCanvas: React.FC<CardPreviewCanvasProps> = ({
       onClick={() => interactive && onSelectTarget?.(null)}
       className={`card-preview-container relative w-full overflow-hidden bg-white select-none ${className}`}
     >
-      {/* Vector Built-In SD ASAS Card Frame, Header Banner, and Accents */}
+      {/* Vector Built-In 8.5 x 5.5 cm SD ASAS Card Frame & Banner (1700 x 1100 coordinate space) */}
       <svg
-        viewBox="0 0 1600 900"
+        viewBox="0 0 1700 1100"
         preserveAspectRatio="none"
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 h-full w-full"
       >
-        <rect x="0" y="0" width="1600" height="900" fill="#ffffff" />
+        <rect x="0" y="0" width="1700" height="1100" fill="#ffffff" />
 
         {/* Subtle academic corner arcs */}
         <circle
-          cx="140"
-          cy="760"
-          r="220"
+          cx="120"
+          cy="940"
+          r="240"
           fill="none"
-          stroke="rgba(19, 107, 179, 0.06)"
-          strokeWidth="28"
+          stroke="rgba(19, 107, 179, 0.05)"
+          strokeWidth="30"
         />
         <circle
-          cx="1480"
-          cy="780"
-          r="180"
+          cx="1590"
+          cy="960"
+          r="200"
           fill="none"
-          stroke="rgba(19, 107, 179, 0.06)"
-          strokeWidth="28"
+          stroke="rgba(19, 107, 179, 0.05)"
+          strokeWidth="30"
         />
 
-        {/* Navy top banner with curved center arch */}
+        {/* Sleek navy top banner with curved center arch */}
         <path
-          d="M 0 0 L 1600 0 L 1600 232 L 1360 232 C 1300 232 1285 124 1225 124 L 375 124 C 315 124 300 232 240 232 L 0 232 Z"
+          d="M 0 0 L 1700 0 L 1700 232 L 1435 232 C 1370 232 1355 118 1295 118 L 405 118 C 345 118 330 232 265 232 L 0 232 Z"
           fill="#0c2a4d"
         />
 
         {/* Gold arch accent */}
         <path
-          d="M 0 232 L 240 232 C 300 232 315 124 375 124 L 1225 124 C 1285 124 1300 232 1360 232 L 1600 232"
+          d="M 0 232 L 265 232 C 330 232 345 118 405 118 L 1295 118 C 1355 118 1370 232 1435 232 L 1700 232"
           fill="none"
           stroke="#c9a653"
-          strokeWidth="7"
+          strokeWidth="8"
         />
 
         {/* Outer blue border and inner gold border */}
         <rect
-          x="5"
-          y="5"
-          width="1590"
-          height="890"
+          x="6"
+          y="6"
+          width="1688"
+          height="1088"
           fill="none"
           stroke="#136bb3"
-          strokeWidth="10"
+          strokeWidth="12"
         />
         <rect
-          x="18"
-          y="18"
-          width="1564"
-          height="864"
+          x="22"
+          y="22"
+          width="1656"
+          height="1056"
           fill="none"
           stroke="#c9a653"
-          strokeWidth="3"
+          strokeWidth="3.5"
         />
       </svg>
 
       {/* Top Header Text (Kota Left, SD Right) */}
       <div
         style={{
-          left: '13%',
-          top: '5.1%',
+          left: '13.5%',
+          top: '3.8%',
           width: '35%',
-          fontSize: '1.25cqw',
+          fontSize: '1.65cqw',
         }}
         className="pointer-events-none absolute truncate font-bold uppercase tracking-tight text-white"
       >
@@ -181,10 +181,10 @@ export const CardPreviewCanvas: React.FC<CardPreviewCanvasProps> = ({
       </div>
       <div
         style={{
-          right: '13%',
-          top: '5.1%',
+          right: '13.5%',
+          top: '3.8%',
           width: '35%',
-          fontSize: '1.25cqw',
+          fontSize: '1.65cqw',
         }}
         className="pointer-events-none absolute truncate text-right font-bold uppercase tracking-tight text-white"
       >
@@ -193,115 +193,107 @@ export const CardPreviewCanvas: React.FC<CardPreviewCanvasProps> = ({
 
       {/* Center Arch Title */}
       <div
-        style={{ left: '22%', right: '22%', top: '15.8%' }}
+        style={{ left: '22%', right: '22%', top: '12.4%' }}
         className="pointer-events-none absolute text-center"
       >
         <div
-          style={{ fontSize: '2.0cqw', lineHeight: 1.2 }}
+          style={{ fontSize: '2.45cqw', lineHeight: 1.18 }}
           className="font-bold tracking-tight text-slate-900"
         >
           KARTU PESERTA ASAS
         </div>
         <div
-          style={{ fontSize: '1.56cqw', lineHeight: 1.25 }}
-          className="font-bold text-slate-900"
+          style={{ fontSize: '1.62cqw', lineHeight: 1.25 }}
+          className="font-bold text-slate-800"
         >
-          ASESMEN SUMATIF AKHIR SEMESTER
-        </div>
-        <div
-          style={{ fontSize: '1.25cqw', lineHeight: 1.35 }}
-          className="font-medium text-slate-700"
-        >
-          Tahun Pelajaran: {template.identity.tahunPelajaran || '2026/2027'}
+          ASESMEN SUMATIF AKHIR SEMESTER · TP {template.identity.tahunPelajaran || '2026/2027'}
         </div>
       </div>
 
       {/* Photo Box (3x4 cm) */}
       <div
         style={{
-          left: '6.5%',
-          top: '35.5%',
+          left: '4.6%',
+          top: '28.5%',
           width: '18.5%',
-          height: '44.2%',
-          borderWidth: '0.18cqw',
+          height: '45.5%',
+          borderWidth: '0.22cqw',
         }}
         className="pointer-events-none absolute flex flex-col items-center justify-center border-slate-600 bg-slate-200 text-center text-slate-700"
       >
-        <span style={{ fontSize: '1.75cqw', lineHeight: 1.2 }} className="font-semibold">
+        <span style={{ fontSize: '2.05cqw', lineHeight: 1.2 }} className="font-bold">
           FOTO
         </span>
-        <span style={{ fontSize: '1.75cqw', lineHeight: 1.2 }} className="font-semibold">
+        <span style={{ fontSize: '2.05cqw', lineHeight: 1.2 }} className="font-bold">
           SISWA
         </span>
       </div>
       <div
         style={{
-          left: '6.5%',
-          top: '81.8%',
+          left: '4.6%',
+          top: '76.0%',
           width: '18.5%',
-          fontSize: '1.38cqw',
+          fontSize: '1.65cqw',
         }}
-        className="pointer-events-none absolute text-center font-medium text-slate-800"
+        className="pointer-events-none absolute text-center font-semibold text-slate-700"
       >
         3x4 cm
       </div>
 
-      {/* Static Field Labels, Colons & Dotted Guides */}
-      {[
-        { label: 'Nama', top: '39.5%' },
-        { label: 'Nomor Tempat Duduk', top: '48.5%' },
-        { label: 'Ruangan', top: '57.5%' },
-      ].map((row) => (
-        <React.Fragment key={row.label}>
-          <div
-            style={{
-              left: '30%',
-              top: row.top,
-              width: '23%',
-              fontSize: '1.8cqw',
-              lineHeight: 1.22,
-            }}
-            className="pointer-events-none absolute font-semibold text-slate-900"
-          >
-            {row.label}
-          </div>
-          <div
-            style={{
-              left: '53.5%',
-              top: row.top,
-              fontSize: '1.8cqw',
-              lineHeight: 1.22,
-            }}
-            className="pointer-events-none absolute font-semibold text-slate-900"
-          >
-            :
-          </div>
-          <div
-            style={{
-              left: '55.8%',
-              top: `calc(${row.top} + 2.35cqw)`,
-              width: '36.7%',
-              borderBottomWidth: '0.12cqw',
-            }}
-            className="pointer-events-none absolute border-b border-dashed border-slate-300"
-          />
-        </React.Fragment>
-      ))}
+      {/* Clear Field Labels & Divider for 8.5 x 5.5 cm Legibility */}
+      <div
+        style={{
+          left: '26.5%',
+          top: '28.2%',
+          fontSize: '1.72cqw',
+        }}
+        className="pointer-events-none absolute font-semibold text-slate-500"
+      >
+        Nama Siswa
+      </div>
+      <div
+        style={{
+          left: '26.5%',
+          top: '48.2%',
+          width: '68.0%',
+          borderBottomWidth: '0.15cqw',
+        }}
+        className="pointer-events-none absolute border-b border-slate-200"
+      />
+
+      <div
+        style={{
+          left: '26.5%',
+          top: '50.8%',
+          fontSize: '1.65cqw',
+        }}
+        className="pointer-events-none absolute font-semibold text-slate-500"
+      >
+        No. Tempat Duduk
+      </div>
+
+      <div
+        style={{
+          left: '59.5%',
+          top: '50.8%',
+          fontSize: '1.65cqw',
+        }}
+        className="pointer-events-none absolute font-semibold text-slate-500"
+      >
+        Ruangan
+      </div>
 
       {/* Principal Signature Block */}
       <div
         style={{
-          left: '58%',
-          top: '68.4%',
-          width: '35%',
+          left: '57%',
+          top: '68.5%',
+          width: '38%',
         }}
         className="pointer-events-none absolute text-center text-slate-900"
       >
-        <div style={{ fontSize: '1.25cqw', lineHeight: 1.3 }} className="font-medium">
-          Mengetahui,
-        </div>
-        <div style={{ fontSize: '1.25cqw', lineHeight: 1.3 }} className="font-medium">
-          Kepala Sekolah,
+        <div style={{ fontSize: '1.52cqw', lineHeight: 1.22 }} className="font-medium">
+          Mengetahui, Kepala Sekolah
         </div>
       </div>
 
@@ -309,9 +301,9 @@ export const CardPreviewCanvas: React.FC<CardPreviewCanvasProps> = ({
         <div
           style={{
             left: '67.5%',
-            top: '75.1%',
-            width: '16%',
-            height: '11%',
+            top: '73.5%',
+            width: '17%',
+            height: '11.5%',
           }}
           className="pointer-events-none absolute flex items-center justify-center"
         >
@@ -326,29 +318,29 @@ export const CardPreviewCanvas: React.FC<CardPreviewCanvasProps> = ({
 
       <div
         style={{
-          left: '58%',
-          top: '86.2%',
-          width: '35%',
+          left: '57%',
+          top: '85.0%',
+          width: '38%',
         }}
         className="pointer-events-none absolute text-center text-slate-900"
       >
         <div
-          style={{ fontSize: '1.25cqw', lineHeight: 1.25 }}
+          style={{ fontSize: '1.58cqw', lineHeight: 1.2 }}
           className="truncate font-bold"
         >
-          {principalName || '........................................'}
+          {principalName || '......................................'}
         </div>
         <div
-          style={{ fontSize: '1.12cqw', lineHeight: 1.3 }}
-          className="truncate font-medium"
+          style={{ fontSize: '1.42cqw', lineHeight: 1.22 }}
+          className="truncate font-medium text-slate-700"
         >
           {principalNip
             ? `NIP. ${principalNip}`
-            : 'NIP. ..................................'}
+            : 'NIP. ................................'}
         </div>
       </div>
 
-      {/* Uploaded Logos (Kota kiri, Sekolah kanan) + Subtle Editor Guide When Empty */}
+      {/* Uploaded Logos (Kota kiri, Sekolah kanan) */}
       {(['logoKota', 'logoSekolah'] as LogoKey[]).map((logoKey) => {
         const logo = template.logos[logoKey];
         if (!logo.visible) return null;
@@ -363,9 +355,9 @@ export const CardPreviewCanvas: React.FC<CardPreviewCanvasProps> = ({
                 top: `${logo.y}%`,
                 width: `${logo.width}%`,
                 height: `${logo.height}%`,
-                fontSize: '0.82cqw',
+                fontSize: '1.05cqw',
               }}
-              className="pointer-events-none absolute flex items-center justify-center rounded border border-dashed border-white/40 text-center font-medium text-white/70 px-1"
+              className="pointer-events-none absolute flex items-center justify-center rounded border border-dashed border-white/45 text-center font-medium text-white/75 px-1"
             >
               {logoKey === 'logoKota' ? 'Logo Kota' : 'Logo SD'}
             </div>
@@ -446,7 +438,7 @@ export const CardPreviewCanvas: React.FC<CardPreviewCanvasProps> = ({
               top: `${field.y}%`,
               width: `${field.maxWidth}%`,
               fontSize: `${field.fontSize * 0.1}cqw`,
-              lineHeight: 1.22,
+              lineHeight: 1.18,
               fontWeight:
                 field.fontWeight === 'bold' ? 700 : field.fontWeight === 'semibold' ? 600 : 400,
               color: field.color,

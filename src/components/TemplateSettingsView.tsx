@@ -554,12 +554,12 @@ export const TemplateSettingsView: React.FC<TemplateSettingsViewProps> = ({
                   </span>
                   <input
                     type="number"
-                    min={10}
-                    max={48}
+                    min={12}
+                    max={54}
                     value={activeField.fontSize}
                     onChange={(e) =>
                       updateField(activeField.key, {
-                        fontSize: clampPercentage(parseFloat(e.target.value), 10, 48),
+                        fontSize: clampPercentage(parseFloat(e.target.value), 12, 54),
                       })
                     }
                     className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
@@ -723,10 +723,10 @@ export const TemplateSettingsView: React.FC<TemplateSettingsViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
           <div>
             <h2 className="text-base font-semibold text-slate-900">
-              Pratinjau Template Kartu ASAS SD
+              Pratinjau Kartu ASAS SD (8,5 × 5,5 cm)
             </h2>
             <p className="mt-0.5 text-xs text-slate-500">
-              Template siap digunakan. Klik dan geser kotak teks atau logo jika ingin menyesuaikan posisi.
+              Ukuran standar kartu identitas (8,5 × 5,5 cm). Geser teks atau logo jika ingin menyesuaikan.
             </p>
           </div>
 

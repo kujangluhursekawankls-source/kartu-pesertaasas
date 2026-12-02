@@ -190,8 +190,10 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                 Hasil Kartu Peserta ASAS
               </h2>
               <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
-                Menampilkan {filteredStudents.length} dari {students.length} kartu siswa ·{' '}
-                {a4Pages.length} lembar A4 ({layout.cardsPerPage} kartu/lembar)
+                {filteredStudents.length} dari {students.length} kartu · Ukuran{' '}
+                {a4Geometry.cardWidthMm.toFixed(1).replace('.0', '')} ×{' '}
+                {a4Geometry.cardHeightMm.toFixed(1).replace('.0', '')} mm (8,5 × 5,5 cm) ·{' '}
+                {a4Pages.length} lembar A4
               </p>
             </div>
 
@@ -276,7 +278,11 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                   <option value={2}>2 kartu / lembar</option>
                   <option value={4}>4 kartu / lembar</option>
                   <option value={6}>6 kartu / lembar</option>
-                  <option value={8}>8 kartu / lembar</option>
+                  {layout.orientation === 'portrait' ? (
+                    <option value={8}>8 kartu / lembar (2×4)</option>
+                  ) : (
+                    <option value={9}>9 kartu / lembar (3×3)</option>
+                  )}
                 </select>
               </label>
 
@@ -284,12 +290,19 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                 <span className="whitespace-nowrap">Kertas:</span>
                 <select
                   value={layout.orientation}
-                  onChange={(e) =>
+                  onChange={(e) => {
+                    const nextOrientation = e.target.value as A4LayoutConfig['orientation'];
                     setLayout((prev) => ({
                       ...prev,
-                      orientation: e.target.value as A4LayoutConfig['orientation'],
-                    }))
-                  }
+                      orientation: nextOrientation,
+                      cardsPerPage:
+                        nextOrientation === 'landscape' && prev.cardsPerPage === 8
+                          ? 9
+                          : nextOrientation === 'portrait' && prev.cardsPerPage === 9
+                            ? 8
+                            : prev.cardsPerPage,
+                    }));
+                  }}
                   className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800"
                 >
                   <option value="portrait">A4 Potret</option>
