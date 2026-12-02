@@ -1,0 +1,6 @@
+{
+  "name": "Generator Kartu Ujian ASAS SD",
+  "description": "Aplikasi pembuat kartu peserta ujian ASAS Sekolah Dasar otomatis berdasarkan template desain dan data siswa Excel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
