@@ -120,7 +120,7 @@ export const CardPreviewCanvas: React.FC<CardPreviewCanvasProps> = ({
           cy="940"
           r="240"
           fill="none"
-          stroke="rgba(19, 107, 179, 0.05)"
+          stroke="rgba(185, 28, 28, 0.055)"
           strokeWidth="30"
         />
         <circle
@@ -128,14 +128,14 @@ export const CardPreviewCanvas: React.FC<CardPreviewCanvasProps> = ({
           cy="960"
           r="200"
           fill="none"
-          stroke="rgba(19, 107, 179, 0.05)"
+          stroke="rgba(185, 28, 28, 0.055)"
           strokeWidth="30"
         />
 
-        {/* Sleek navy top banner with curved center arch */}
+        {/* SD Merah Putih top banner with curved center arch */}
         <path
           d="M 0 0 L 1700 0 L 1700 232 L 1435 232 C 1370 232 1355 118 1295 118 L 405 118 C 345 118 330 232 265 232 L 0 232 Z"
-          fill="#0c2a4d"
+          fill="#991b1b"
         />
 
         {/* Gold arch accent */}
@@ -146,14 +146,14 @@ export const CardPreviewCanvas: React.FC<CardPreviewCanvasProps> = ({
           strokeWidth="8"
         />
 
-        {/* Outer blue border and inner gold border */}
+        {/* Outer SD red border and inner gold border */}
         <rect
           x="6"
           y="6"
           width="1688"
           height="1088"
           fill="none"
-          stroke="#136bb3"
+          stroke="#b91c1c"
           strokeWidth="12"
         />
         <rect
@@ -163,6 +163,17 @@ export const CardPreviewCanvas: React.FC<CardPreviewCanvasProps> = ({
           height="1056"
           fill="none"
           stroke="#c9a653"
+          strokeWidth="3.5"
+        />
+
+        {/* Photo Box rendered as SVG so browser Print always draws it */}
+        <rect
+          x="78.2"
+          y="313.5"
+          width="314.5"
+          height="500.5"
+          fill="#e2e8f0"
+          stroke="#475569"
           strokeWidth="3.5"
         />
       </svg>
@@ -175,7 +186,7 @@ export const CardPreviewCanvas: React.FC<CardPreviewCanvasProps> = ({
           width: '35%',
           fontSize: '1.65cqw',
         }}
-        className="pointer-events-none absolute truncate font-bold uppercase tracking-tight text-white"
+        className="pointer-events-none absolute truncate font-bold uppercase text-white"
       >
         {(template.identity.namaKota || 'PEMERINTAH KOTA').toUpperCase()}
       </div>
@@ -186,7 +197,7 @@ export const CardPreviewCanvas: React.FC<CardPreviewCanvasProps> = ({
           width: '35%',
           fontSize: '1.65cqw',
         }}
-        className="pointer-events-none absolute truncate text-right font-bold uppercase tracking-tight text-white"
+        className="pointer-events-none absolute truncate text-right font-bold uppercase text-white"
       >
         {(template.identity.namaSekolah || 'SEKOLAH DASAR NEGERI').toUpperCase()}
       </div>
@@ -198,7 +209,7 @@ export const CardPreviewCanvas: React.FC<CardPreviewCanvasProps> = ({
       >
         <div
           style={{ fontSize: '2.45cqw', lineHeight: 1.18 }}
-          className="font-bold tracking-tight text-slate-900"
+          className="font-bold text-slate-900"
         >
           KARTU PESERTA ASAS
         </div>
@@ -210,16 +221,15 @@ export const CardPreviewCanvas: React.FC<CardPreviewCanvasProps> = ({
         </div>
       </div>
 
-      {/* Photo Box (3x4 cm) */}
+      {/* Photo Box Text (3x4 cm) */}
       <div
         style={{
           left: '4.6%',
           top: '28.5%',
           width: '18.5%',
           height: '45.5%',
-          borderWidth: '0.22cqw',
         }}
-        className="pointer-events-none absolute flex flex-col items-center justify-center border-slate-600 bg-slate-200 text-center text-slate-700"
+        className="pointer-events-none absolute flex flex-col items-center justify-center text-center text-slate-700"
       >
         <span style={{ fontSize: '2.05cqw', lineHeight: 1.2 }} className="font-bold">
           FOTO

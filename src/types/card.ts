@@ -75,7 +75,7 @@ export interface ParsedWorkbook {
 }
 
 export interface A4LayoutConfig {
-  cardsPerPage: 2 | 4 | 6 | 8 | 9;
+  cardsPerPage: 6 | 8 | 9 | 10 | 12 | 15 | 16 | 18 | 20 | 24;
   orientation: 'portrait' | 'landscape';
   marginMm: number;
   gapMm: number;
@@ -116,7 +116,7 @@ export const DEFAULT_FIELDS: Record<FieldKey, FieldConfig> = {
     y: 55.5,
     fontSize: 29,
     fontWeight: 'bold',
-    color: '#0c2a4d',
+    color: '#991b1b',
     align: 'left',
     maxWidth: 30,
     visible: true,
@@ -169,9 +169,9 @@ export const DEFAULT_TEMPLATE_STATE: TemplateState = {
 };
 
 export const DEFAULT_A4_LAYOUT: A4LayoutConfig = {
-  cardsPerPage: 8,
+  cardsPerPage: 10,
   orientation: 'portrait',
-  marginMm: 10,
-  gapMm: 6,
+  marginMm: 4,
+  gapMm: 2.5,
   showCutLines: true,
 };

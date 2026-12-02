@@ -96,7 +96,7 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-slate-50 text-slate-900 print:min-h-0 print:bg-white">
       {/* Top Bar Contract: Brand wordmark — 3 main menus — 1 primary action */}
       <header className="no-print border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:gap-8">
@@ -157,7 +157,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1320px] px-4 py-6 sm:px-6">
+      <main className="mx-auto max-w-[1320px] px-4 py-6 sm:px-6 print:m-0 print:max-w-none print:p-0">
         {actionNotice && (
           <div
             role="status"

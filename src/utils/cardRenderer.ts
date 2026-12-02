@@ -173,7 +173,7 @@ function drawBuiltInCardBackground(
 
   // Subtle decorative academic corner arcs
   ctx.save();
-  ctx.strokeStyle = 'rgba(19, 107, 179, 0.05)';
+  ctx.strokeStyle = 'rgba(185, 28, 28, 0.055)';
   ctx.lineWidth = 30 * sx;
   ctx.beginPath();
   ctx.arc(120 * sx, 940 * sy, 240 * sx, 0, Math.PI * 2);
@@ -183,7 +183,7 @@ function drawBuiltInCardBackground(
   ctx.stroke();
   ctx.restore();
 
-  // Top navy banner with curved center arch
+  // SD Merah Putih top banner with curved center arch
   ctx.save();
   ctx.beginPath();
   ctx.moveTo(0, 0);
@@ -195,7 +195,7 @@ function drawBuiltInCardBackground(
   ctx.bezierCurveTo(345 * sx, 118 * sy, 330 * sx, 232 * sy, 265 * sx, 232 * sy);
   ctx.lineTo(0, 232 * sy);
   ctx.closePath();
-  ctx.fillStyle = '#0c2a4d';
+  ctx.fillStyle = '#991b1b';
   ctx.fill();
 
   // Gold arch accent
@@ -211,8 +211,8 @@ function drawBuiltInCardBackground(
   ctx.stroke();
   ctx.restore();
 
-  // Outer blue border and inner gold border
-  ctx.strokeStyle = '#136bb3';
+  // Outer SD red border and inner gold border
+  ctx.strokeStyle = '#b91c1c';
   ctx.lineWidth = 12 * sx;
   ctx.strokeRect(6 * sx, 6 * sy, w - 12 * sx, h - 12 * sy);
 

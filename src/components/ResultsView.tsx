@@ -190,10 +190,10 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                 Hasil Kartu Peserta ASAS
               </h2>
               <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
-                {filteredStudents.length} dari {students.length} kartu · Ukuran{' '}
-                {a4Geometry.cardWidthMm.toFixed(1).replace('.0', '')} ×{' '}
-                {a4Geometry.cardHeightMm.toFixed(1).replace('.0', '')} mm (8,5 × 5,5 cm) ·{' '}
-                {a4Pages.length} lembar A4
+                {filteredStudents.length} dari {students.length} kartu ·{' '}
+                {(a4Geometry.cardWidthMm / 10).toFixed(1).replace('.', ',')} ×{' '}
+                {(a4Geometry.cardHeightMm / 10).toFixed(1).replace('.', ',')} cm ·{' '}
+                {a4Pages.length} lembar A4 ({layout.cardsPerPage} kartu/lembar)
               </p>
             </div>
 
@@ -275,13 +275,24 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                   }
                   className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800"
                 >
-                  <option value={2}>2 kartu / lembar</option>
-                  <option value={4}>4 kartu / lembar</option>
-                  <option value={6}>6 kartu / lembar</option>
                   {layout.orientation === 'portrait' ? (
-                    <option value={8}>8 kartu / lembar (2×4)</option>
+                    <>
+                      <option value={10}>10 kartu / A4 (2×5 · 8,5×5,5 cm)</option>
+                      <option value={12}>12 kartu / A4 (3×4 · Hemat Kertas)</option>
+                      <option value={15}>15 kartu / A4 (3×5 · Hemat Kertas)</option>
+                      <option value={18}>18 kartu / A4 (3×6 · Sangat Hemat)</option>
+                      <option value={24}>24 kartu / A4 (4×6 · Ekstra Padat)</option>
+                      <option value={8}>8 kartu / A4 (2×4 · 8,5×5,5 cm)</option>
+                      <option value={6}>6 kartu / A4 (2×3 · 8,5×5,5 cm)</option>
+                    </>
                   ) : (
-                    <option value={9}>9 kartu / lembar (3×3)</option>
+                    <>
+                      <option value={9}>9 kartu / A4 (3×3 · 8,5×5,5 cm)</option>
+                      <option value={12}>12 kartu / A4 (4×3 · Hemat Kertas)</option>
+                      <option value={16}>16 kartu / A4 (4×4 · Sangat Hemat)</option>
+                      <option value={20}>20 kartu / A4 (5×4 · Ekstra Padat)</option>
+                      <option value={6}>6 kartu / A4 (3×2 · 8,5×5,5 cm)</option>
+                    </>
                   )}
                 </select>
               </label>
@@ -292,16 +303,24 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                   value={layout.orientation}
                   onChange={(e) => {
                     const nextOrientation = e.target.value as A4LayoutConfig['orientation'];
-                    setLayout((prev) => ({
-                      ...prev,
-                      orientation: nextOrientation,
-                      cardsPerPage:
-                        nextOrientation === 'landscape' && prev.cardsPerPage === 8
-                          ? 9
-                          : nextOrientation === 'portrait' && prev.cardsPerPage === 9
-                            ? 8
-                            : prev.cardsPerPage,
-                    }));
+                    setLayout((prev) => {
+                      let nextCards = prev.cardsPerPage;
+                      if (nextOrientation === 'landscape') {
+                        if (prev.cardsPerPage === 10 || prev.cardsPerPage === 8) nextCards = 9;
+                        else if (prev.cardsPerPage === 15) nextCards = 12;
+                        else if (prev.cardsPerPage === 18) nextCards = 16;
+                        else if (prev.cardsPerPage === 24) nextCards = 20;
+                      } else {
+                        if (prev.cardsPerPage === 9) nextCards = 10;
+                        else if (prev.cardsPerPage === 16) nextCards = 18;
+                        else if (prev.cardsPerPage === 20) nextCards = 24;
+                      }
+                      return {
+                        ...prev,
+                        orientation: nextOrientation,
+                        cardsPerPage: nextCards,
+                      };
+                    });
                   }}
                   className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800"
                 >
@@ -556,7 +575,7 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
             key={`print-sheet-${pageIdx}`}
             style={{
               width: `${a4Geometry.pageWidthMm}mm`,
-              height: `${a4Geometry.pageHeightMm}mm`,
+              height: `${a4Geometry.pageHeightMm - 0.5}mm`,
             }}
             className="print-a4-sheet"
           >
@@ -571,11 +590,12 @@ export const ResultsView: React.FC<ResultsViewProps> = ({
                   key={`print-card-${student.id}`}
                   style={{
                     position: 'absolute',
+                    boxSizing: 'border-box',
                     left: `${leftMm}mm`,
                     top: `${topMm}mm`,
                     width: `${a4Geometry.cardWidthMm}mm`,
                     height: `${a4Geometry.cardHeightMm}mm`,
-                    border: layout.showCutLines ? '0.2mm dashed #94a3b8' : 'none',
+                    outline: layout.showCutLines ? '0.2mm dashed #94a3b8' : 'none',
                     overflow: 'hidden',
                   }}
                 >

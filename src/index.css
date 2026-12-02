@@ -26,6 +26,8 @@
 
   html,
   body {
+    width: 100%;
+    height: auto;
     background: #ffffff !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -39,13 +41,18 @@
 
   .print-only-root {
     display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   .print-a4-sheet {
     position: relative;
+    box-sizing: border-box;
     overflow: hidden;
     page-break-after: always;
     break-after: page;
+    page-break-inside: avoid;
+    break-inside: avoid;
     background: #ffffff;
   }
 
