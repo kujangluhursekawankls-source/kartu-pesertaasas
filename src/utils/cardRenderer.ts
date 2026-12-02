@@ -254,7 +254,7 @@ function drawBuiltInCardBackground(
     190 * sy,
   );
 
-  // Photo Box (3x4 cm)
+  // Photo Box
   const photoX = 78 * sx;
   const photoY = 314 * sy;
   const photoW = 314 * sx;
@@ -264,16 +264,6 @@ function drawBuiltInCardBackground(
   ctx.strokeStyle = '#475569';
   ctx.lineWidth = 3.5 * sx;
   ctx.strokeRect(photoX, photoY, photoW, photoH);
-
-  ctx.fillStyle = '#334155';
-  ctx.textAlign = 'center';
-  ctx.font = `700 ${35 * sx}px ${fontFamily}`;
-  ctx.fillText('FOTO', photoX + photoW / 2, photoY + photoH * 0.39);
-  ctx.fillText('SISWA', photoX + photoW / 2, photoY + photoH * 0.49);
-
-  ctx.fillStyle = '#334155';
-  ctx.font = `600 ${28 * sx}px ${fontFamily}`;
-  ctx.fillText('3x4 cm', photoX + photoW / 2, 836 * sy);
 
   // Clear Field Labels & Divider
   ctx.textAlign = 'left';

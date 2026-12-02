@@ -221,35 +221,6 @@ export const CardPreviewCanvas: React.FC<CardPreviewCanvasProps> = ({
         </div>
       </div>
 
-      {/* Photo Box Text (3x4 cm) */}
-      <div
-        style={{
-          left: '4.6%',
-          top: '28.5%',
-          width: '18.5%',
-          height: '45.5%',
-        }}
-        className="pointer-events-none absolute flex flex-col items-center justify-center text-center text-slate-700"
-      >
-        <span style={{ fontSize: '2.05cqw', lineHeight: 1.2 }} className="font-bold">
-          FOTO
-        </span>
-        <span style={{ fontSize: '2.05cqw', lineHeight: 1.2 }} className="font-bold">
-          SISWA
-        </span>
-      </div>
-      <div
-        style={{
-          left: '4.6%',
-          top: '76.0%',
-          width: '18.5%',
-          fontSize: '1.65cqw',
-        }}
-        className="pointer-events-none absolute text-center font-semibold text-slate-700"
-      >
-        3x4 cm
-      </div>
-
       {/* Clear Field Labels & Divider for 8.5 x 5.5 cm Legibility */}
       <div
         style={{
